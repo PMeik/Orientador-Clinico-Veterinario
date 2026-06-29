@@ -1,0 +1,34 @@
+# --- SECRETOS: nunca subir la API key ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- VS Code / IDE ---
+.vscode/
+.idea/
+
+# --- Datos pesados / salidas intermedias (opcional, descomenta si no querés versionarlas) ---
+# data/leyes/*.pdf
+# scoring.json
+# sonda.json
+
+# --- Caché de modelos / notebooks ---
+.ipynb_checkpoints/
+.cache/
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+
+# --- Caché de embeddings (generado, pesado, se reconstruye solo) ---
+cache_corpus_emb.npy
+cache_corpus_frags.json
+cache_corpus_firma.txt

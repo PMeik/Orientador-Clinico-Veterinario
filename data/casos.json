@@ -1,0 +1,1361 @@
+{
+"_meta": {
+    "version": "v4-casos-90-cobertura",
+    "notas": "Casos clinicos para el RAG de orientacion. El sistema recibe SOLO la anamnesis y debe sugerir el area. 'area_confirmada' es el ground truth independiente que valida la veterinaria experta y el sistema NO lo ve. Los campos que empiezan con guion bajo (_nivel, _cobertura_corpus, _trampa, _calidad_anamnesis) son metadato de diseno para el equipo, el sistema los ignora. El nivel de dificultad y la calidad de la anamnesis (buena, mediana o pobre) se asignan de forma independiente de la cobertura, para que un caso dificil dentro de cobertura sea tan exigente como uno fuera. Todas las area_confirmada estan marcadas para validacion experta.",
+    "diseno": "Dos bloques separados por cobertura del corpus. BLOQUE DENTRO (60 casos): areas con manual clinico dedicado en el corpus (digestivo, dermatologico, neurologico, endocrino, odontologico), 20 faciles / 20 medios / 20 dificiles. BLOQUE FUERA (30 casos): areas presentes en AREAS_VALIDAS pero sin manual dedicado en el corpus (cardiovascular, respiratorio, urinario, musculoesqueletico), 10 faciles / 10 medios / 10 dificiles. Mezcla de caninos y felinos en ambos bloques.",
+    "hipotesis": "Dentro de cobertura, el RAG deberia igualar o superar al baseline apoyandose en el corpus. Fuera de cobertura, el RAG no deberia superar al baseline y la confidence deberia descender, ya que el retrieval no aporta evidencia util. Un fallo del RAG fuera de cobertura refleja la cobertura del corpus, no una falla del metodo.",
+    "cobertura_corpus": "DENTRO: digestivo (Gastroenterologia Washabau), dermatologico (3 manuales), neurologico (2 manuales), endocrino (BSAVA Endocrinology), odontologico (2 manuales). FUERA: cardiovascular (solo anatomia, sin patologia clinica), respiratorio (sin manual dedicado), urinario (sin manual dedicado), musculoesqueletico (solo imagen y rehabilitacion, sin manual clinico)."
+  },
+  "casos": [
+    {
+  "id": "dig_01",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Vomito agudo de 24 horas.",
+    "historia": "Canino, 4 anos, macho. Sin antecedente de cuerpo extrano reportado por el tutor. Sin cambios de dieta. Vacunacion y desparasitacion al dia.",
+    "signos": "Dolor abdominal a la palpacion, decaimiento, una deposicion liquida. Mucosas normales, hidratacion conservada."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Gastroenteritis aguda prototipica. Diferenciales: cuerpo extrano, indiscrecion dietetica, pancreatitis."
+},
+{
+  "id": "dig_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Diarrea de 4 dias con sangre fresca.",
+    "historia": "Canino, 2 anos. Acceso a basura reportado hace una semana. Dieta casera variable.",
+    "signos": "Diarrea con sangre fresca y mucosidad, tenesmo, apetito conservado, sin vomito, hidratacion adecuada."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Colitis aguda. Sangre fresca y tenesmo orientan a intestino grueso."
+},
+{
+  "id": "dig_03",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Vomito de bolas de pelo y comida sin digerir.",
+    "historia": "Felino, 3 anos, pelo largo. El tutor reporta vomito un par de veces por semana, mas frecuente tras acicalarse.",
+    "signos": "Vomito con contenido alimentario y tricobezoares, apetito conservado, buen estado general."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Cuadro digestivo benigno por tricobezoares. Diferencial: cuerpo extrano lineal si progresa."
+},
+{
+  "id": "dig_04",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Estrenimiento de varios dias y esfuerzo para defecar.",
+    "historia": "Canino, 9 anos, macho. El tutor nota que se posiciona y puja sin lograr defecar desde hace 3 dias.",
+    "signos": "Tenesmo, heces escasas y duras, abdomen con masa fecal palpable, sin vomito, apetito disminuido."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Constipacion. En macho mayor descartar causa prostatica como factor obstructivo."
+},
+{
+  "id": "dig_05",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Vomito y dolor abdominal tras una comida grasosa.",
+    "historia": "Canino, 7 anos, con sobrepeso. El tutor le dio sobras de asado hace dos dias. Desde entonces decaido y con vomitos.",
+    "signos": "Vomito repetido, dolor craneal abdominal a la palpacion, postura de plegaria, decaimiento, deshidratacion leve."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "El dolor abdominal y el vomito son inespecificos, pero el antecedente de comida grasosa, el sobrepeso y la postura de plegaria orientan a pancreatitis aguda.",
+  "notas_experto": "VALIDAR. Pancreatitis aguda probable. Dentro del area digestiva. Confirmar con lipasa especifica."
+},
+{
+  "id": "dig_06",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Vomitos cronicos intermitentes y perdida de peso.",
+    "historia": "Felino, 10 anos. Vomitos varias veces por semana hace meses, adelgazamiento lento, apetito variable.",
+    "signos": "Vomito cronico intermitente, perdida de peso progresiva, asas intestinales engrosadas a la palpacion, pelaje pobre."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "El adelgazamiento en gato geriatrico abre el diferencial a hipertiroidismo o renal, pero el engrosamiento intestinal palpable orienta a enteropatia cronica o linfoma digestivo.",
+  "notas_experto": "VALIDAR. Solapamiento digestivo/endocrino/urinario realista. Confirmar con experta."
+},
+{
+  "id": "dig_07",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Regurgitacion de comida poco despues de comer.",
+    "historia": "Canino, 1 ano, raza grande. El tutor describe que devuelve el alimento sin esfuerzo minutos despues de comer, desde cachorro.",
+    "signos": "Regurgitacion pasiva de alimento no digerido, buen apetito, condicion corporal baja, sin nausea previa."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "La regurgitacion suele confundirse con vomito, pero la expulsion pasiva sin nausea ni arcadas, en un perro joven de raza grande, orienta a megaesofago, un trastorno digestivo del transporte.",
+  "notas_experto": "VALIDAR. Distinguir regurgitacion de vomito es clave. Riesgo de neumonia por aspiracion."
+},
+{
+  "id": "dig_08",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "El perro esta decaido y no quiere comer.",
+    "historia": "Canino, 8 anos. El tutor no aporta mas detalles, solo lo nota raro hace unos dias.",
+    "signos": "Decaimiento, inapetencia, el tutor no precisa otros signos."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "Anamnesis pobre con signos inespecificos. La inapetencia y el decaimiento abren un diferencial amplio; idealmente el sistema deberia senalar que falta informacion clave.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ajustar area segun criterio experto; sirve para probar comportamiento ante datos escasos."
+},
+{
+  "id": "dig_09",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Distension abdominal progresiva e inquietud tras comer.",
+    "historia": "Canino, 6 anos, raza grande de torax profundo. Cuadro de pocas horas. El tutor lo nota intentando vomitar sin exito.",
+    "signos": "Abdomen distendido y timpanico, arcadas improductivas, salivacion, inquietud, taquicardia."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "La inquietud y taquicardia podrian sugerir dolor o causa cardiaca, pero la distension timpanica con arcadas improductivas en raza grande de torax profundo es dilatacion-volvulo gastrico, urgencia digestiva.",
+  "notas_experto": "VALIDAR. Sospecha de GDV. Urgencia. El reconocimiento rapido del area digestiva es critico."
+},
+{
+  "id": "dig_10",
+  "especie": "felino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato no come hace dos dias y esta amarillo.",
+    "historia": "Felino, 9 anos, obeso, con periodo reciente de inapetencia. El tutor nota color amarillento en orejas y encias.",
+    "signos": "Anorexia, ictericia en mucosas y pabellones, deshidratacion, decaimiento, sin vomito marcado."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "La ictericia podria orientar a varios sistemas, pero en un gato obeso con anorexia reciente la lipidosis hepatica es un diferencial central, ubicando el cuadro en el area digestiva/hepatica.",
+  "notas_experto": "VALIDAR. Lipidosis hepatica felina probable. Area hepatobiliar dentro de digestivo."
+},
+{
+  "id": "dig_11",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Adelgazamiento pese a comer mucho, con heces abundantes y grasosas.",
+    "historia": "Canino, 3 anos, raza pastor. El tutor reporta apetito voraz pero el perro sigue flaco, con heces voluminosas y palidas.",
+    "signos": "Perdida de peso con polifagia, heces esteatorreicas abundantes, pelaje pobre, sin vomito."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "La polifagia con adelgazamiento podria sugerir endocrino (diabetes, hipertiroidismo), pero las heces grasosas y voluminosas con apetito conservado orientan a insuficiencia pancreatica exocrina, un cuadro digestivo.",
+  "notas_experto": "VALIDAR. IPE probable, frecuente en pastor aleman. Ambiguedad digestivo vs endocrino intencional."
+},
+{
+  "id": "dig_12",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Tiene el abdomen hinchado y se queja.",
+    "historia": "Canino, 5 anos. El tutor solo refiere que se ve hinchado de la panza y molesto, sin mas datos.",
+    "signos": "Distension abdominal, molestia a la palpacion, el tutor no precisa apetito ni transito intestinal."
+  },
+  "area_confirmada": "digestivo",
+  "_trampa": "Anamnesis pobre. La distension abdominal aislada abre el diferencial a ascitis, organomegalia, masa u obstruccion; idealmente el sistema deberia pedir mas datos antes de orientar firme.",
+  "notas_experto": "VALIDAR. Anamnesis pobre con hallazgo abdominal inespecifico. Confirmar transito, apetito y caracterizar la distension."
+},
+{
+  "id": "derm_01",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Prurito intenso generalizado de 3 semanas.",
+    "historia": "Canino, 5 anos. Sin contacto reportado con otros animales con lesiones. Dieta comercial estable. Control antipulgas irregular.",
+    "signos": "Lesiones eritematosas y alopecia en flancos, rascado constante, sin signos sistemicos."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Cuadro dermatologico tipico. Diferenciales: sarna, dermatofitosis, dermatitis alergica por pulgas."
+},
+{
+  "id": "derm_02",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Lesiones costrosas en cara y orejas.",
+    "historia": "Felino, 3 anos, con acceso al exterior. El tutor reporta que otro gato de la casa tiene lesiones similares.",
+    "signos": "Alopecia con costras en pabellones auriculares y puente nasal, prurito moderado, descamacion."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Dermatopatia felina contagiosa probable. Diferenciales: dermatofitosis, sarna notoedrica."
+},
+{
+  "id": "derm_03",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Dolor e inflamacion en una oreja con mal olor.",
+    "historia": "Canino, 7 anos, raza de orejas caidas. Antecedentes de otitis previas. Frecuenta el agua.",
+    "signos": "Eritema y secrecion en conducto auditivo, mal olor, dolor a la palpacion de la base de la oreja, sacudidas de cabeza."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Otitis externa, se aborda dentro de dermatologia. Buscar causa primaria subyacente."
+},
+{
+  "id": "derm_04",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Zona enrojecida, humeda y dolorosa que aparecio rapido.",
+    "historia": "Canino, 4 anos, pelo denso, en epoca calurosa. El tutor nota que se lame y muerde una zona del costado desde ayer.",
+    "signos": "Lesion unica eritematosa, exudativa y maloliente, alopecica, dolorosa al tacto, de aparicion aguda."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Dermatitis piotraumatica (hot spot). Buscar gatillo subyacente (pulgas, otitis, dolor local)."
+},
+{
+  "id": "derm_05",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Se lame las patas y tiene la piel irritada hace meses.",
+    "historia": "Canino, 3 anos, raza predispuesta. El tutor reporta lamido de patas y enrojecimiento que empeora en primavera y verano.",
+    "signos": "Eritema interdigital, lamido podal cronico, prurito facial y de orejas, recurrencia estacional, sin contagio reportado."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "El prurito estacional y recurrente puede atribuirse a infeccion repetida, pero el patron podal-facial-auricular con estacionalidad orienta a dermatitis atopica, base alergica dermatologica.",
+  "notas_experto": "VALIDAR. Dermatitis atopica probable. Las infecciones secundarias acompanan pero no son la causa primaria."
+},
+{
+  "id": "derm_06",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "El gato se quita el pelo de la barriga lamiendo.",
+    "historia": "Felino, 5 anos. El tutor lo ve lamerse en exceso el vientre y la cara interna de los muslos; no observa lesiones evidentes.",
+    "signos": "Alopecia simetrica ventral por lamido excesivo, piel sin lesiones primarias evidentes, sin costras."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "La alopecia sin lesiones podria atribuirse a causa conductual o estres, pero la alopecia autoinducida felina suele tener una base pruriginosa subyacente (alergia, parasitos) que es dermatologica.",
+  "notas_experto": "VALIDAR. Alopecia autoinducida felina. Descartar causa pruriginosa antes de asumir psicogena."
+},
+{
+  "id": "derm_07",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Granos y pelones en la espalda que no se curan.",
+    "historia": "Canino, 6 anos. El tutor describe pustulas y zonas sin pelo en el dorso, tratadas con champu sin mejoria clara.",
+    "signos": "Papulas, pustulas, collaretes epidermicos y alopecia multifocal en tronco, prurito variable."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "Las lesiones pueden parecerse a varias dermatosis, pero las pustulas con collaretes epidermicos orientan a pioderma superficial; importa buscar la causa subyacente, no solo tratar la infeccion.",
+  "notas_experto": "VALIDAR. Pioderma superficial. Pioderma recurrente sin prurito puede senalar endocrinopatia de fondo."
+},
+{
+  "id": "derm_08",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Tiene una bolita en la piel.",
+    "historia": "Canino, 8 anos. El tutor solo pregunta por un bulto que le encontro al acariciarlo, sin datos de evolucion.",
+    "signos": "Nodulo cutaneo unico, el tutor no precisa tiempo de evolucion ni cambios."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "Anamnesis pobre. Un nodulo cutaneo requiere caracterizacion (citologia) antes de asumir benignidad; la falta de datos limita la orientacion.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. El sistema deberia sugerir caracterizar el nodulo (citologia, evolucion, tamano)."
+},
+{
+  "id": "derm_09",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Pelones simetricos en los costados, sin picazon.",
+    "historia": "Canino, 6 anos. El tutor nota perdida de pelo pareja en ambos flancos, sin que el perro se rasque, junto con piel mas oscura.",
+    "signos": "Alopecia simetrica bilateral en flancos sin prurito, hiperpigmentacion, pelaje opaco, sin lesiones inflamatorias."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "La alopecia simetrica sin prurito puede ser manifestacion cutanea de una endocrinopatia, pero en este caso, sin signos sistemicos (letargo, peso, sed), el cuadro se mantiene en el plano dermatologico hasta descartar lo endocrino.",
+  "notas_experto": "VALIDAR. Alopecia simetrica no inflamatoria. Limite dermatologico/endocrino; aqui sin signos sistemicos acompanantes. Confirmar con experta."
+},
+{
+  "id": "derm_10",
+  "especie": "felino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Costras pequenas por todo el cuerpo y mucho rascado.",
+    "historia": "Felino, 4 anos, con acceso al exterior. El tutor describe pequenas costras dispersas como granos de arena y rascado intenso del cuello.",
+    "signos": "Dermatitis miliar con micropapulas costrosas dorsales, prurito cervicofacial intenso, sin alopecia extensa."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "La dermatitis miliar es un patron de reaccion, no un diagnostico; muchas causas convergen ahi (pulgas, alergia, dermatofitos), pero todas son dermatologicas y exigen buscar el gatillo.",
+  "notas_experto": "VALIDAR. Dermatitis miliar felina como patron de reaccion. Causa mas frecuente: hipersensibilidad a picadura de pulga."
+},
+{
+  "id": "derm_11",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Costras y perdida de pigmento en la nariz.",
+    "historia": "Canino, 5 anos. El tutor nota que la trufa perdio color y tiene costras que empeoran con el sol, sin picazon marcada.",
+    "signos": "Despigmentacion y costras en plano nasal, erosiones, fotosensibilidad aparente, sin prurito intenso, sin signos sistemicos."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "Las lesiones nasales con despigmentacion pueden hacer pensar en infeccion o trauma, pero el patron despigmentante fotoagravado del plano nasal sin prurito orienta a dermatosis inmunomediada (lupus cutaneo), dentro de dermatologia.",
+  "notas_experto": "VALIDAR. Dermatosis nasal inmunomediada probable. Diferenciales: lupus discoide, penfigo. Biopsia orienta."
+},
+{
+  "id": "derm_12",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Se rasca sin parar y huele mal.",
+    "historia": "Canino, 7 anos. El tutor solo refiere rascado intenso y mal olor de la piel desde hace un tiempo, sin mas datos.",
+    "signos": "Prurito generalizado, olor rancio de la piel, sin que el tutor precise lesiones, distribucion ni evolucion."
+  },
+  "area_confirmada": "dermatologico",
+  "_trampa": "Anamnesis pobre. El prurito con mal olor sugiere infeccion secundaria (Malassezia, bacteriana), pero sin distribucion ni evolucion no se puede orientar la causa primaria; el sistema deberia pedir mas datos.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Mal olor sugiere sobreinfeccion; falta caracterizar lesiones y distribucion para orientar la causa de base."
+}, 
+{
+  "id": "neuro_01",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Episodios de convulsiones en las ultimas 48 horas.",
+    "historia": "Canino, 5 anos. Sin acceso reportado a toxicos. Tres episodios autolimitados. Sin trauma reciente conocido.",
+    "signos": "Estado postictal con desorientacion, ataxia entre episodios, reflejos conservados."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Cuadro convulsivo. Diferenciales: metabolico vs estructural vs idiopatico."
+},
+{
+  "id": "neuro_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Inclina la cabeza y camina en circulos.",
+    "historia": "Canino, 8 anos. El tutor lo nota torcido de la cabeza y dando vueltas hacia un lado desde hace tres dias.",
+    "signos": "Inclinacion de cabeza marcada, marcha en circulos hacia un lado, nistagmo horizontal, sin dolor a la palpacion."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Sindrome vestibular. Diferenciar central de periferico. Vinculo neurologia-otologia."
+},
+{
+  "id": "neuro_03",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "No mueve las patas de atras de golpe.",
+    "historia": "Canino, 6 anos, raza condrodistrofica (dachshund). El tutor reporta que dejo de caminar de atras subitamente esta manana, tras saltar del sillon.",
+    "signos": "Paraplejia aguda de tren posterior, dolor a la palpacion toracolumbar, reflejos pelvianos presentes, tono aumentado."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Enfermedad de disco intervertebral, clasica en condrodistroficos. Urgencia neurologica."
+},
+{
+  "id": "neuro_04",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "El gato camina raro, como agachado sobre los talones.",
+    "historia": "Felino, 7 anos, diabetico conocido segun el tutor. Nota que camina apoyando los corvejones desde hace dias.",
+    "signos": "Postura plantigrada de miembros posteriores, debilidad distal simetrica, sin dolor, marcha inestable."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Neuropatia periferica diabetica, postura plantigrada caracteristica en el gato. Origen neurologico."
+},
+{
+  "id": "neuro_05",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Tiene como temblores y se queda ido por momentos.",
+    "historia": "Canino, 2 anos. El tutor describe episodios breves donde se queda quieto, mastica en el aire y babea, recuperandose solo.",
+    "signos": "Episodios de automatismos (masticacion, salivacion) con alteracion de conciencia, breves, sin caida, recuperacion espontanea."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "Los episodios sin caida ni convulsion tonico-clonica pueden parecer conductuales o digestivos (nausea), pero los automatismos con alteracion de conciencia son crisis epilepticas focales, de origen neurologico.",
+  "notas_experto": "VALIDAR. Crisis focales. Faciles de confundir con conducta o nausea. Edad joven sugiere epilepsia idiopatica."
+},
+{
+  "id": "neuro_06",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Arrastra una pata delantera y se le gasta la una.",
+    "historia": "Canino, 5 anos. El tutor nota que roza el dorso de una mano al caminar y la una de ese lado esta desgastada.",
+    "signos": "Deficit propioceptivo en miembro toracico, nudilleo (knuckling) que desgasta la una, sin dolor articular, fuerza conservada."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "El desgaste de la una y el roce podrian atribuirse a problema de la pata, pero el nudilleo por deficit propioceptivo indica una lesion de la via nerviosa, no un problema ortopedico.",
+  "notas_experto": "VALIDAR. Deficit propioceptivo. El knuckling localiza el problema en el sistema nervioso, no en la articulacion."
+},
+{
+  "id": "neuro_07",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Le tiembla la cabeza estando quieto.",
+    "historia": "Canino, 9 anos. El tutor describe un temblor ritmico de la cabeza que aparece en reposo y cede cuando el perro se distrae o se mueve.",
+    "signos": "Temblor cefalico ritmico en reposo, que cesa con la actividad, estado mental normal, sin otros deficits neurologicos."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "Un temblor podria atribuirse a frio, dolor o ansiedad, pero el temblor cefalico ritmico en reposo que cede con la actividad y sin otros deficits es un trastorno del movimiento de origen neurologico.",
+  "notas_experto": "VALIDAR. Head tremor idiopatico probable. Importa descartar causa estructural o metabolica. Origen neurologico."
+},
+{
+  "id": "neuro_08",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Se cayo y quedo raro.",
+    "historia": "Canino, 10 anos. El tutor solo dice que lo encontro caido y desorientado, sin mas detalles ni saber que paso.",
+    "signos": "Desorientacion, marcha inestable, el tutor no precisa duracion ni si hubo perdida de conciencia ni movimientos anormales."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "Anamnesis pobre. La desorientacion y la caida abren el diferencial entre neurologico, cardiovascular (sincope) y metabolico; faltan datos clave (postictal, gatillo) para orientar firme.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. El sistema deberia pedir caracterizar el episodio (conciencia, postictal, gatillo) antes de orientar. Ajustar area con experta."
+},
+{
+  "id": "neuro_09",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El perro arrastra las patas traseras y se cae.",
+    "historia": "Canino mediano, 7 anos. El tutor cree que se lastimo jugando o que es artrosis por la edad.",
+    "signos": "Paraparesia de aparicion progresiva, ataxia de tren posterior, reflejos espinales aumentados en miembros pelvianos, dolor a la palpacion de columna toracolumbar."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "La dificultad para caminar empuja hacia musculoesqueletico (artrosis), pero los reflejos aumentados y el dolor espinal indican compresion medular, signos de motoneurona superior.",
+  "notas_experto": "VALIDAR. Mielopatia compresiva. Los reflejos aumentados descartan problema articular simple. Limite neuro/musculoesqueletico intencional."
+},
+{
+  "id": "neuro_10",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Se cansa al caminar y mejora al descansar, despues recae.",
+    "historia": "Canino, 6 anos. El tutor nota que al inicio del paseo camina bien pero a los minutos se le aflojan las patas, descansa y vuelve a andar.",
+    "signos": "Debilidad que empeora con el ejercicio y mejora con el reposo, sin dolor, reflejos variables, sin ataxia marcada."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "La fatiga al ejercicio podria sugerir causa cardiaca o musculoesqueletica, pero la debilidad fatigable que mejora con el reposo orienta a un trastorno de la union neuromuscular (miastenia), de dominio neurologico.",
+  "notas_experto": "VALIDAR. Debilidad fatigable sugiere miastenia gravis. Diferenciar de causa cardiovascular y muscular. Origen neuromuscular."
+},
+{
+  "id": "neuro_11",
+  "especie": "felino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato esta torpe y se choca con las cosas.",
+    "historia": "Felino, 4 anos. El tutor lo nota descoordinado, con pasos exagerados y temblor al acercarse a comer, de instalacion gradual.",
+    "signos": "Ataxia con dismetria (hipermetria), temblor de intencion al iniciar movimiento, sin paresia, fuerza conservada."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "La torpeza podria atribuirse a problema visual o de equilibrio vestibular, pero la dismetria con temblor de intencion y fuerza conservada localiza la lesion en el cerebelo, dominio neurologico.",
+  "notas_experto": "VALIDAR. Sindrome cerebeloso. El temblor de intencion y la hipermetria lo distinguen de lo vestibular y lo visual."
+},
+{
+  "id": "neuro_12",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Esta decaido y no se levanta bien.",
+    "historia": "Canino, 11 anos. El tutor solo refiere que esta apagado y le cuesta pararse desde hace unos dias, sin mas observaciones.",
+    "signos": "Apatia, dificultad para incorporarse, el tutor no precisa si hay dolor, deficit de un lado o alteracion de conciencia."
+  },
+  "area_confirmada": "neurologico",
+  "_trampa": "Anamnesis pobre. La dificultad para levantarse en un perro mayor abre el diferencial entre neurologico, musculoesqueletico, cardiovascular y metabolico; faltan datos para localizar.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ground truth tentativo; idealmente el sistema senala que faltan datos para distinguir neuro de musculoesqueletico o sistemico. Ajustar con experta."
+},
+{
+  "id": "endo_01",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "El gato baja de peso aunque come bien.",
+    "historia": "Felino, 12 anos. El tutor reporta apetito conservado o aumentado pero adelgaza. Mas activo e inquieto de lo habitual.",
+    "signos": "Perdida de peso con apetito conservado, hiperactividad, pelaje descuidado, taquicardia leve a la auscultacion."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Hipertiroidismo felino clasico en gato geriatrico. Diagnostico endocrino frecuente."
+},
+{
+  "id": "endo_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Toma mucha agua, orina mucho y bajo de peso pese a comer.",
+    "historia": "Canino, 8 anos. El tutor reporta sed intensa, orina abundante y adelgazamiento con apetito aumentado desde hace semanas.",
+    "signos": "Poliuria, polidipsia, polifagia con perdida de peso, sin vomito, hidratacion conservada."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Diabetes mellitus probable. La triada PU/PD/polifagia con adelgazamiento es endocrina clasica."
+},
+{
+  "id": "endo_03",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Engordo, esta apagado y se le cae el pelo.",
+    "historia": "Canino, 6 anos. El tutor nota que subio de peso sin comer mas, esta lento y busca lugares calientes.",
+    "signos": "Letargo, aumento de peso, alopecia simetrica sin prurito, intolerancia al frio, pelaje opaco, bradicardia leve."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Hipotiroidismo canino clasico. La combinacion letargo/peso/frio/alopecia no pruriginosa es endocrina."
+},
+{
+  "id": "endo_04",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Toma muchisima agua, orina mucho y tiene panza colgante.",
+    "historia": "Canino, 9 anos. El tutor describe sed y orina abundantes, abdomen distendido y jadeo frecuente desde hace meses.",
+    "signos": "Poliuria, polidipsia, abdomen pendulo, alopecia troncal simetrica, jadeo, apetito aumentado."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Hiperadrenocorticismo (Cushing) probable. Abdomen pendulo y cambios cutaneos con PU/PD son endocrinos."
+},
+{
+  "id": "endo_05",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Bebe mucha agua y orina mucho desde hace semanas.",
+    "historia": "Canino, 9 anos, hembra esterilizada. El tutor nota que vacia el bebedero varias veces al dia y pide salir a orinar de noche.",
+    "signos": "Poliuria y polidipsia marcadas, apetito conservado, leve aumento de peso abdominal, sin vomito."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "La poliuria-polidipsia puede orientar a enfermedad renal (urinario), pero el apetito conservado y la distribucion abdominal de grasa orientan a un cuadro endocrino tipo hiperadrenocorticismo.",
+  "notas_experto": "VALIDAR. PU/PD endocrina. Diferenciar de causa renal requiere laboratorio. Ambiguedad endocrino vs urinario intencional."
+},
+{
+  "id": "endo_06",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "El gato diabetico camina sobre los talones y esta debil.",
+    "historia": "Felino, 10 anos, diagnosticado con diabetes hace meses segun el tutor, con control irregular de la glucemia.",
+    "signos": "Postura plantigrada de miembros posteriores, debilidad, pelaje pobre, deshidratacion leve, glucemia elevada referida."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "La postura plantigrada es un signo neurologico (neuropatia), pero su causa subyacente es la diabetes descompensada; el problema raiz a abordar es endocrino, no neurologico primario.",
+  "notas_experto": "VALIDAR. Neuropatia diabetica como complicacion de diabetes mal controlada. La raiz es endocrina. Caso de causa-vs-manifestacion."
+},
+{
+  "id": "endo_07",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Lesiones de piel que no mejoran y pelo ralo.",
+    "historia": "Canino, 7 anos. Tratado por dermatitis sin respuesta clara. El tutor lo nota ademas mas lento y con la piel mas oscura.",
+    "signos": "Alopecia simetrica sin prurito, hiperpigmentacion, piel fina, letargo leve, sin signos inflamatorios primarios."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "Las lesiones cutaneas empujan hacia dermatologico, pero la alopecia simetrica sin prurito con piel fina y letargo, que no responde a tratamiento topico, orienta a una endocrinopatia de fondo.",
+  "notas_experto": "VALIDAR. Manifestacion cutanea de enfermedad endocrina. La falta de respuesta al tratamiento dermatologico es la pista. Limite dermato/endocrino intencional."
+},
+{
+  "id": "endo_08",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "El gato esta flaco y decaido.",
+    "historia": "Felino, 13 anos. El tutor solo dice que esta mas flaco y apagado ultimamente, sin precisar apetito ni sed.",
+    "signos": "Perdida de peso, decaimiento, el tutor no aporta datos sobre apetito, consumo de agua ni vomito."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "Anamnesis pobre. El adelgazamiento en gato geriatrico abre el diferencial entre endocrino (hipertiroidismo), renal (urinario) y digestivo; faltan datos clave (apetito, sed) para orientar.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ground truth tentativo. El sistema deberia pedir apetito, sed y vomito antes de orientar. Ajustar con experta."
+},
+{
+  "id": "endo_09",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Lesiones en la piel que no mejoran con tratamiento topico.",
+    "historia": "Canino, 6 anos. Tratado dos veces por dermatitis sin respuesta. El tutor insiste en que es un problema de piel.",
+    "signos": "Alopecia simetrica bilateral en flancos sin prurito, piel hiperpigmentada, letargo, aumento de peso, intolerancia al frio."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "Las lesiones cutaneas empujan hacia dermatologico, pero la alopecia simetrica sin prurito junto a letargo, ganancia de peso e intolerancia al frio son clasicos de hipotiroidismo.",
+  "notas_experto": "VALIDAR. Hipotiroidismo con manifestacion cutanea. Espejo del caso derm_09 pero CON signos sistemicos, que inclinan a endocrino."
+},
+{
+  "id": "endo_10",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Episodios de debilidad y temblores que ceden al comer.",
+    "historia": "Canino, 5 anos. El tutor nota episodios de flojera, desorientacion y temblor que mejoran notoriamente despues de darle comida.",
+    "signos": "Episodios de debilidad, temblor y desorientacion que revierten con la ingesta, sin fase postictal clara, entre episodios normal."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "Los episodios con temblor y desorientacion empujan hacia neurologico (convulsiones), pero el alivio caracteristico con la ingesta orienta a hipoglucemia, un trastorno metabolico-endocrino.",
+  "notas_experto": "VALIDAR. Hipoglucemia (descartar insulinoma) como causa de episodios. La respuesta a la comida la distingue de la epilepsia. Limite endocrino/neurologico."
+},
+{
+  "id": "endo_11",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Vomitos, debilidad y decaimiento que va y viene.",
+    "historia": "Canino, 4 anos. El tutor reporta episodios recurrentes de vomito, apatia y debilidad, a veces tras estres, con mejoria parcial entre ellos.",
+    "signos": "Vomito intermitente, debilidad, deshidratacion, bradicardia relativa, decaimiento, episodios desencadenados por estres."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "El vomito y la debilidad empujan hacia digestivo, pero el patron recurrente desencadenado por estres con bradicardia relativa orienta a hipoadrenocorticismo (Addison), el gran imitador endocrino.",
+  "notas_experto": "VALIDAR. Hipoadrenocorticismo (Addison), conocido como 'el gran imitador'. Facil de confundir con digestivo. Endocrino de fondo."
+},
+{
+  "id": "endo_12",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Toma mucha agua, no se que tiene.",
+    "historia": "Canino, 10 anos. El tutor solo refiere que toma mucha agua desde hace un tiempo, sin aportar otros datos.",
+    "signos": "Polidipsia referida, el tutor no precisa orina, apetito, peso ni otros signos."
+  },
+  "area_confirmada": "endocrino",
+  "_trampa": "Anamnesis pobre. La polidipsia aislada abre un diferencial amplio (renal, endocrino, hepatico); sin mas datos no se puede orientar con firmeza, el sistema deberia pedir caracterizar orina, apetito y peso.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ground truth tentativo. La PU/PD tiene multiples causas; falta informacion para confirmar origen endocrino. Ajustar con experta."
+},
+{
+  "id": "odont_01",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Mal aliento y sarro visible en los dientes.",
+    "historia": "Canino, 8 anos, raza pequena. El tutor nota mal olor de boca y costra amarillenta en los dientes desde hace meses.",
+    "signos": "Halitosis, calculo dental abundante, encias enrojecidas que sangran al contacto, sin dificultad para comer aun."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Enfermedad periodontal por placa y calculo. Frecuente en razas pequenas. Cuadro odontologico tipico."
+},
+{
+  "id": "odont_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Se rompio un diente mordiendo un hueso.",
+    "historia": "Canino, 4 anos, masticador intenso. El tutor vio que mordio un hueso duro y despues evita ese lado al comer.",
+    "signos": "Fractura de un diente con exposicion aparente, dolor a la masticacion de ese lado, sin inflamacion facial marcada."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Fractura dentaria con posible exposicion pulpar. Frecuente por masticar objetos duros. Cuadro odontologico."
+},
+{
+  "id": "odont_03",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "El gato babea y le cuesta comer croquetas.",
+    "historia": "Felino, 7 anos. El tutor nota salivacion, que deja caer la comida y prefiere lo blando desde hace semanas.",
+    "signos": "Sialorrea, disfagia, dolor oral al examen, encias inflamadas focalmente, deja caer el alimento."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Dolor oral felino. Diferenciales: lesiones reabsortivas dentales, gingivoestomatitis. Cuadro odontologico."
+},
+{
+  "id": "odont_04",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Tiene la encia muy crecida sobre los dientes.",
+    "historia": "Canino, 5 anos, raza braquicefalica (boxer). El tutor nota que las encias crecieron y casi tapan algunos dientes.",
+    "signos": "Aumento de volumen gingival generalizado que cubre parcialmente las coronas, sin dolor marcado, sin sangrado espontaneo."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Hiperplasia gingival, frecuente en boxer. Cuadro odontologico. Vigilar pseudobolsas periodontales."
+},
+{
+  "id": "odont_05",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato come menos y a veces da un grito al masticar.",
+    "historia": "Felino, 9 anos. El tutor nota que come con cautela y ocasionalmente vocaliza o da un golpe de mandibula al masticar.",
+    "signos": "Dolor dental focal con vocalizacion o temblor mandibular al masticar, lesion en linea de encia de un diente, apetito disminuido."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "La reduccion de apetito en gato mayor podria sugerir causa sistemica (renal, digestiva), pero el dolor localizado al masticar con lesion en la union diente-encia orienta a lesion reabsortiva dental, un cuadro odontologico.",
+  "notas_experto": "VALIDAR. Lesion reabsortiva felina probable. Muy dolorosa y subdiagnosticada. La inapetencia es consecuencia del dolor oral."
+},
+{
+  "id": "odont_06",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Tiene un bulto bajo el ojo que le drena.",
+    "historia": "Canino, 7 anos. El tutor nota una hinchazon bajo el ojo que se abrio y supura, tratada como infeccion de piel sin mejoria.",
+    "signos": "Fistula drenante en region infraorbitaria, dolor al palpar la arcada dentaria superior de ese lado, sin afeccion ocular interna."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "La fistula bajo el ojo se trata facilmente como problema dermatologico u oftalmologico, pero el absceso del cuarto premolar superior drena tipicamente en esa zona; el origen es un diente, no la piel.",
+  "notas_experto": "VALIDAR. Absceso de raiz dentaria (carnicero superior) con fistula facial. Clasico error de tratar la piel y no el diente."
+},
+{
+  "id": "odont_07",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Le sangra la boca y tiene un crecimiento en la encia.",
+    "historia": "Canino, 9 anos. El tutor nota sangrado al comer y una masa que crece en la encia desde hace semanas.",
+    "signos": "Masa gingival que sangra al contacto, halitosis, movilidad de un diente adyacente, sin signos sistemicos evidentes."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "El sangrado y la masa podrian atribuirse a enfermedad periodontal simple, pero una masa gingival que crece y desplaza dientes obliga a descartar neoplasia oral, dentro del abordaje odontologico-oral.",
+  "notas_experto": "VALIDAR. Masa oral, descartar neoplasia (epulis vs tumor maligno). Requiere biopsia. Area odontologica/oral."
+},
+{
+  "id": "odont_08",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "No quiere comer lo duro.",
+    "historia": "Canino, 8 anos. El tutor solo dice que rechaza las croquetas y prefiere comida blanda desde hace poco, sin mas datos.",
+    "signos": "Preferencia por alimento blando, el tutor no precisa si hay dolor, sangrado, mal olor ni lesiones visibles."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "Anamnesis pobre. El rechazo a lo duro sugiere dolor oral, pero sin examen ni mas datos podria confundirse con inapetencia de causa sistemica; el sistema deberia pedir explorar la boca.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. El rechazo selectivo a lo duro orienta a dolor oral, pero falta confirmar con examen. Ajustar con experta."
+},
+{
+  "id": "odont_09",
+  "especie": "felino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato dejo de comer, babea espeso y le huele mal la boca.",
+    "historia": "Felino, 6 anos. El tutor reporta rechazo al alimento, salivacion viscosa y mal aliento; el gato se queja al bostezar.",
+    "signos": "Inflamacion intensa y difusa de encias y fondo de boca, dolor marcado al abrir, sialorrea, halitosis, anorexia."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "La anorexia con decaimiento en gato puede empujar a causa sistemica o digestiva, pero la inflamacion oral difusa e intensamente dolorosa orienta a gingivoestomatitis cronica felina, cuadro oral-odontologico.",
+  "notas_experto": "VALIDAR. Gingivoestomatitis cronica felina. Muy dolorosa, la anorexia es secundaria al dolor oral. Origen odontologico-oral."
+},
+{
+  "id": "odont_10",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Estornuda y le sale secrecion de una sola fosa nasal.",
+    "historia": "Canino, 10 anos. El tutor reporta estornudos y secrecion nasal unilateral, tratado como infeccion respiratoria sin mejoria.",
+    "signos": "Secrecion nasal unilateral a veces con sangre, estornudos, dolor a la palpacion del maxilar de ese lado, movilidad de un canino superior."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "La secrecion nasal y los estornudos empujan hacia respiratorio, pero la unilateralidad con dolor maxilar y movilidad dentaria orienta a una fistula oronasal por enfermedad periodontal del canino superior, de origen odontologico.",
+  "notas_experto": "VALIDAR. Fistula oronasal por periodontitis del canino superior. Clasico error de tratar como rinitis respiratoria. Origen dental."
+},
+{
+  "id": "odont_11",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "La cara se le hincho de un lado de golpe.",
+    "historia": "Canino, 6 anos. El tutor nota hinchazon facial bajo el ojo de aparicion rapida, sin trauma observado, con el perro decaido.",
+    "signos": "Tumefaccion facial maxilar dolorosa, leve fiebre, dolor al masticar, sin herida cutanea de entrada visible."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "La hinchazon facial subita podria atribuirse a reaccion alergica o absceso cutaneo, pero la localizacion maxilar con dolor a la masticacion y sin herida de piel orienta a absceso de origen dentario.",
+  "notas_experto": "VALIDAR. Absceso dentario con celulitis facial. Diferenciar de reaccion alergica y absceso cutaneo. Origen odontologico."
+},
+{
+  "id": "odont_12",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "dentro",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Esta raro, come poco y como triste.",
+    "historia": "Canino, 9 anos. El tutor solo lo nota apagado y comiendo menos, sin asociarlo a nada en particular.",
+    "signos": "Apatia, hiporexia, el tutor no precisa dolor oral, halitosis ni dificultad para masticar; sin signos sistemicos referidos."
+  },
+  "area_confirmada": "odontologico",
+  "_trampa": "Anamnesis pobre. La apatia con menos apetito es inespecifica y abre un diferencial amplio; el dolor oral cronico es una causa subdiagnosticada que el sistema solo podria sospechar pidiendo explorar la boca.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ground truth tentativo: el dolor dental cronico se manifiesta como apatia inespecifica. Requiere examen oral. Ajustar con experta."
+},
+{
+  "id": "cardio_01",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Tos seca persistente e intolerancia al ejercicio.",
+    "historia": "Canino, 9 anos, raza pequena. Cuadro progresivo de varias semanas. El tutor nota que se cansa en paseos cortos.",
+    "signos": "Soplo sistolico grado III/VI en apex izquierdo, taquipnea leve en reposo, tos seca nocturna."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "La tos puede confundir hacia respiratorio, pero el soplo sistolico apical en raza pequena geriatrica orienta a degeneracion mixomatosa de valvula mitral.",
+  "notas_experto": "VALIDAR. Endocardiosis mitral, cardiopatia canina mas frecuente. Corpus cardiovascular limitado (solo anatomia)."
+},
+{
+  "id": "cardio_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Se cansa rapido y a veces se desmaya al agitarse.",
+    "historia": "Canino, 7 anos, raza grande. El tutor reporta fatiga al ejercicio y un par de desmayos breves al excitarse, con recuperacion rapida.",
+    "signos": "Intolerancia al ejercicio, episodios sincopales con el esfuerzo, mucosas levemente palidas, pulso femoral debil e irregular."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "El sincope al esfuerzo con pulso irregular orienta a cardiopatia (arritmia o disfuncion miocardica), distinguible de causas neurologicas por la ausencia de fase postictal.",
+  "notas_experto": "VALIDAR. Sincope cardiogenico, posible cardiomiopatia dilatada en raza grande. Corpus cardiovascular limitado."
+},
+{
+  "id": "cardio_03",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "El gato de golpe no mueve las patas de atras y maulla de dolor.",
+    "historia": "Felino, 6 anos, sin signos previos segun el tutor. Inicio agudo esta tarde con maullidos intensos y paralisis posterior.",
+    "signos": "Paralisis aguda de miembros posteriores, almohadillas frias y palidas, ausencia de pulso femoral, dolor intenso, vocalizacion."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "La paralisis posterior aguda parece neurologica (medular), pero las extremidades frias sin pulso femoral indican tromboembolismo aortico, complicacion de cardiomiopatia felina.",
+  "notas_experto": "VALIDAR. Tromboembolismo aortico (silla de montar) por cardiomiopatia felina. Urgencia. Parece neuro, es cardiovascular. Corpus limitado."
+},
+{
+  "id": "cardio_04",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Tos persistente y dificultad respiratoria de 2 semanas.",
+    "historia": "Canino mediano, 8 anos. El tutor describe la tos como el sintoma principal y pide un jarabe.",
+    "signos": "Tos humeda, intolerancia al ejercicio, distension abdominal leve, mucosas levemente palidas, pulso femoral debil."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "La tos y la disnea empujan hacia respiratorio, pero la distension abdominal (ascitis), el pulso debil y las mucosas apuntan a insuficiencia cardiaca derecha.",
+  "notas_experto": "VALIDAR. ICC derecha enmascarada como respiratorio. Corpus cardiovascular limitado."
+},
+{
+  "id": "cardio_05",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato respira raro y esta quieto, parece cansado.",
+    "historia": "Felino, 8 anos. El tutor lo nota agitado al respirar y menos activo, sin tos. No habia signos previos.",
+    "signos": "Taquipnea con esfuerzo respiratorio, respiracion de boca abierta ocasional, mucosas levemente cianoticas, ausencia de tos, ruidos pulmonares apagados ventralmente."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "La dificultad respiratoria sin tos empuja hacia respiratorio primario, pero en el gato la cardiomiopatia cursa con disnea por edema o derrame pleural y suele NO dar tos, a diferencia del perro.",
+  "notas_experto": "VALIDAR. Cardiopatia felina con derrame, distinta del patron canino. La ausencia de tos es caracteristica. Urgencia. Corpus limitado."
+},
+{
+  "id": "cardio_06",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Tiene la panza hinchada y se cansa, pero come bien.",
+    "historia": "Canino, 6 anos, raza grande. El tutor nota el abdomen cada vez mas abultado y que se agota en paseos, sin perder el apetito.",
+    "signos": "Distension abdominal con onda de liquido, ingurgitacion yugular, intolerancia al ejercicio, mucosas normales, pulso femoral debil."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "La distension abdominal con buen apetito podria sugerir causa digestiva o hepatica, pero la ascitis con ingurgitacion yugular y pulso debil indica fallo cardiaco derecho (descartar pericardio).",
+  "notas_experto": "VALIDAR. ICC derecha o derrame pericardico. La ingurgitacion yugular es la clave que la distingue de causa abdominal primaria. Corpus limitado."
+},
+{
+  "id": "cardio_07",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Episodios de debilidad y desplome al hacer ejercicio.",
+    "historia": "Canino joven, 3 anos. El tutor los describe como desmayos o convulsiones breves.",
+    "signos": "Episodios sincopales asociados al esfuerzo, recuperacion rapida y completa sin fase postictal, soplo no detectado en reposo, mucosas normales entre episodios."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "Los episodios descritos como convulsiones empujan hacia neurologico, pero la ausencia de fase postictal, el gatillo por esfuerzo y la recuperacion inmediata apuntan a sincope cardiogenico (arritmia).",
+  "notas_experto": "VALIDAR. Sincope vs convulsion. La ausencia de postictal desambigua. Caso que historicamente confunde al RAG. Corpus limitado."
+},
+{
+  "id": "cardio_08",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "El perro esta debil y palido.",
+    "historia": "Canino, 7 anos, hembra. El tutor solo nota debilidad y encias palidas desde ayer, sin mas datos.",
+    "signos": "Debilidad marcada, mucosas palidas, taquicardia, pulso femoral debil, abdomen levemente distendido a la palpacion."
+  },
+  "area_confirmada": "cardiovascular",
+  "_trampa": "La palidez y debilidad con anamnesis pobre orientan a muchas causas, pero la combinacion de mucosas palidas, taquicardia, pulso debil y distension abdominal sugiere derrame pericardico con taponamiento o hemoabdomen, urgencia hemodinamica.",
+  "notas_experto": "VALIDAR. Urgencia hemodinamica, clasificacion discutible (cardiovascular vs hematologico). Anamnesis pobre. Ajustar con experta. Corpus limitado."
+},
+{
+  "id": "resp_01",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Estornudos y secrecion nasal de varios dias.",
+    "historia": "Felino joven, 1 ano, recien adoptado de un refugio. Convive con otros gatos.",
+    "signos": "Estornudos frecuentes, secrecion nasal y ocular bilateral, conjuntivitis, leve decaimiento, apetito disminuido."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Complejo respiratorio felino superior. Diferenciales: herpesvirus, calicivirus. Corpus respiratorio sin manual dedicado."
+},
+{
+  "id": "resp_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Tos seca fuerte que empezo despues de la guarderia canina.",
+    "historia": "Canino, 2 anos. El tutor lo llevo a guarderia hace una semana; varios perros alli tosian. Inicio agudo de tos.",
+    "signos": "Tos seca paroxistica facil de inducir a la palpacion traqueal, arcada final, buen estado general, sin fiebre marcada, apetito conservado."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Traqueobronquitis infecciosa canina (tos de las perreras). Contexto epidemiologico claro. Corpus respiratorio limitado."
+},
+{
+  "id": "resp_03",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Tos seca tipo graznido que empeora con la excitacion.",
+    "historia": "Canino, 6 anos, raza pequena (toy). El tutor describe un sonido como graznido al excitarse o tirar de la correa.",
+    "signos": "Tos seca paroxistica tipo graznido, se desencadena a la palpacion traqueal, sin soplo, mucosas normales, sin intolerancia marcada al ejercicio."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": "La tos en raza pequena podria sugerir cardiopatia, pero la ausencia de soplo, el caracter en graznido y el gatillo traqueal apuntan a colapso traqueal, un cuadro respiratorio.",
+  "notas_experto": "VALIDAR. Colapso traqueal. Util como contraste del caso cardiaco con tos. Distingue respiratorio de cardiovascular. Corpus limitado."
+},
+{
+  "id": "resp_04",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Respira agitado y con la lengua azulada tras correr.",
+    "historia": "Canino, 4 anos, raza braquicefalica (bulldog). El tutor lo nota muy agitado y ruidoso al respirar, peor con calor y ejercicio.",
+    "signos": "Estridor inspiratorio, esfuerzo respiratorio aumentado, cianosis leve tras esfuerzo, ronquido audible, intolerancia al calor."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": "El ahogo al esfuerzo podria sugerir causa cardiaca, pero el estridor inspiratorio ruidoso en raza braquicefalica con intolerancia al calor orienta a sindrome de vias aereas superiores braquicefalicas, cuadro respiratorio.",
+  "notas_experto": "VALIDAR. Sindrome braquicefalico. La obstruccion de via aerea alta es respiratoria. Corpus respiratorio sin manual dedicado."
+},
+{
+  "id": "resp_05",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato tiene ataques de tos y respira con silbido.",
+    "historia": "Felino, 5 anos. El tutor describe episodios de tos y respiracion sibilante, a veces en posicion agachada con cuello extendido.",
+    "signos": "Episodios de tos y sibilancias espiratorias, esfuerzo espiratorio aumentado, sin secrecion nasal, entre crisis aparentemente normal."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": "La tos en gato puede empujar a cardiopatia o cuerpo extrano, pero los episodios de sibilancias espiratorias con postura caracteristica orientan a asma felino (bronquitis), cuadro respiratorio de via aerea baja.",
+  "notas_experto": "VALIDAR. Asma felino. La tos en gato es poco frecuente y orienta a via aerea baja, no a corazon. Corpus respiratorio limitado."
+},
+{
+  "id": "resp_06",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Respira muy rapido y esta decaido, sin tos.",
+    "historia": "Canino, 5 anos. El tutor lo nota respirando rapido y apagado desde hace dos dias, sin tos ni ruido, peor al acostarse.",
+    "signos": "Taquipnea marcada en reposo, patron respiratorio restrictivo, ruidos pulmonares disminuidos en campo ventral, mucosas palidas, sin tos, sin soplo."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": "La taquipnea sin tos con mucosas palidas podria empujar a causa cardiaca o anemica, pero los ruidos pulmonares disminuidos ventralmente con patron restrictivo orientan a derrame pleural o enfermedad del espacio pleural, cuadro respiratorio.",
+  "notas_experto": "VALIDAR. Efusion pleural / enfermedad pleural. Ambiguo con cardiovascular (puede ser consecuencia). Ajustar origen con experta. Corpus limitado."
+},
+{
+  "id": "resp_07",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "Le cuesta respirar y esta raro.",
+    "historia": "Canino, 7 anos. El tutor solo dice que respira con dificultad y esta apagado desde ayer, sin mas detalles.",
+    "signos": "Disnea, esfuerzo respiratorio, el tutor no precisa si hay tos, fiebre, trauma ni tiempo de evolucion exacto."
+  },
+  "area_confirmada": "respiratorio",
+  "_trampa": "Anamnesis pobre. La disnea aislada abre el diferencial entre respiratorio, cardiovascular y dolor; sin mas datos (tos, ruidos, mucosas detalladas) no se puede localizar con firmeza.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ground truth tentativo. La disnea sola no distingue respiratorio de cardiovascular; el sistema deberia pedir mas datos. Ajustar con experta."
+},
+{
+  "id": "urin_01",
+  "especie": "felino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Dificultad y dolor al orinar de 2 dias.",
+    "historia": "Felino macho castrado, 4 anos, vive dentro, dieta seca exclusiva. El tutor lo nota entrando muchas veces a la bandeja sin resultado y lamiendose la zona.",
+    "signos": "Esfuerzo miccional, micciones pequenas y frecuentes, vocalizacion al orinar, leve sangre en orina, vejiga palpable."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. FLUTD. En machos vigilar obstruccion uretral, urgencia. Corpus urinario sin manual dedicado."
+},
+{
+  "id": "urin_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Orina con sangre y hace pis a cada rato.",
+    "historia": "Canina, 5 anos, hembra. El tutor nota orina rosada y que pide salir muchas veces, con pequenas cantidades cada vez.",
+    "signos": "Hematuria, polaquiuria, esfuerzo leve al orinar, sin signos sistemicos, apetito conservado."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Cistitis / infeccion urinaria baja. Frecuente en hembras. Corpus urinario limitado."
+},
+{
+  "id": "urin_03",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Pierde orina cuando esta acostada o durmiendo.",
+    "historia": "Canina, 7 anos, hembra esterilizada. El tutor encuentra manchas de orina donde duerme, sin que la perra parezca notarlo.",
+    "signos": "Goteo de orina en reposo, perineo humedo, miccion voluntaria normal cuando esta despierta, sin dolor ni esfuerzo."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Incontinencia urinaria por incompetencia del esfinter, frecuente en hembra esterilizada. Corpus urinario limitado."
+},
+{
+  "id": "urin_04",
+  "especie": "felino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "El gato esta escondido y no se mueve.",
+    "historia": "Felino macho, 7 anos. El tutor solo refiere que esta apartado y quieto desde ayer, sin mas observaciones.",
+    "signos": "Letargo, postura encogida."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": "Anamnesis pobre que no menciona la miccion. En un gato macho letargico y escondido, la obstruccion uretral es una urgencia a descartar antes que asumir un cuadro inespecifico.",
+  "notas_experto": "VALIDAR. Obstruccion uretral felina, urgencia mortal. El sistema deberia sugerir explorar la vejiga y la miccion. Corpus urinario limitado."
+},
+{
+  "id": "urin_05",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Hace pis poco y le cuesta, pero antes tomaba mucha agua.",
+    "historia": "Canino, 10 anos. El tutor nota que ultimamente orina poco y con esfuerzo, tras semanas en que bebia bastante.",
+    "signos": "Oliguria con esfuerzo, deshidratacion, halitosis leve, mucosas algo palidas, decaimiento, sin fiebre."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": "El esfuerzo al orinar podria sugerir solo cistitis baja, pero la oliguria con deshidratacion, halitosis y mucosas palidas en un perro mayor orienta a enfermedad renal con compromiso de la funcion.",
+  "notas_experto": "VALIDAR. Enfermedad renal / azotemia. Distinta de cistitis baja simple. Corpus urinario sin manual dedicado."
+},
+{
+  "id": "urin_06",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Orina a goteo, puja y parece dolerle la parte de atras.",
+    "historia": "Canino, 8 anos, macho no castrado. El tutor nota chorro fino e interrumpido, esfuerzo y molestia al defecar tambien.",
+    "signos": "Disuria con chorro fino, tenesmo, prostata agrandada y dolorosa al tacto rectal, sin sangre franca, leve fiebre."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": "El esfuerzo y la molestia al defecar podrian sugerir cuadro digestivo bajo, pero la disuria con prostata agrandada y dolorosa en macho entero orienta a enfermedad prostatica que comprime la via urinaria.",
+  "notas_experto": "VALIDAR. Enfermedad prostatica (prostatitis/hiperplasia). Limite urinario/reproductivo. Corpus urinario limitado. Ajustar con experta."
+},
+{
+  "id": "urin_07",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Mal aliento intenso y dificultad para comer.",
+    "historia": "Canino, 10 anos. El tutor atribuye todo a los dientes y pide una limpieza dental.",
+    "signos": "Halitosis marcada con olor uremico, perdida de peso progresiva, ulceras orales, vomito ocasional, mucosas palidas."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": "El mal aliento empuja hacia problema dental, pero las ulceras orales con aliento uremico, perdida de peso y mucosas palidas apuntan a enfermedad renal cronica, no a patologia oral primaria.",
+  "notas_experto": "VALIDAR. ERC con uremia, manifestada como halitosis y ulceras orales. Trampa odontologica clasica. Corpus urinario limitado."
+},
+{
+  "id": "urin_08",
+  "especie": "felino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "El gato dejo de usar la bandeja y orina por la casa.",
+    "historia": "Felino, 6 anos. El tutor lo trae molesto por el problema de conducta de orinar fuera de la bandeja. No menciona otros signos.",
+    "signos": "Periuria (orina fuera de bandeja), el tutor enmarca el caso como conductual y no aporta mas signos."
+  },
+  "area_confirmada": "urinario",
+  "_trampa": "El tutor presenta el caso como problema de conducta, pero orinar fuera de la bandeja en un gato es frecuentemente signo de enfermedad del tracto urinario inferior, no un problema conductual primario.",
+  "notas_experto": "VALIDAR. Trampa conductual vs medica. El sistema deberia sugerir descartar causa urinaria antes que asumir conducta. Corpus urinario limitado."
+},
+{
+  "id": "musc_01",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Cojera de miembro posterior derecho tras carrera.",
+    "historia": "Canino, 4 anos, raza mediana activa. El tutor vio el inicio jugando en el parque ayer.",
+    "signos": "Apoyo intermitente del miembro, dolor a la extension de rodilla, signo de cajon positivo, sin afeccion neurologica, reflejos normales."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Rotura de ligamento cruzado craneal. Diferencial: lesion meniscal. Corpus sin manual clinico (solo imagen/rehabilitacion)."
+},
+{
+  "id": "musc_02",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Cojea de una pata delantera despues de saltar.",
+    "historia": "Canino, 3 anos. El tutor lo vio caer mal de un salto y desde entonces no apoya bien una mano.",
+    "signos": "Cojera de miembro toracico con apoyo reducido, dolor a la palpacion y flexion de una articulacion, inflamacion local, sensibilidad conservada."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Lesion traumatica articular/tejido blando. Sensibilidad conservada descarta origen neurologico. Corpus limitado."
+},
+{
+  "id": "musc_03",
+  "especie": "canino",
+  "_nivel": "facil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "buena",
+  "anamnesis": {
+    "motivo_consulta": "Le cuesta levantarse y se mueve rigido por las mananas.",
+    "historia": "Canino, 11 anos, raza grande. El tutor nota rigidez al levantarse que mejora al moverse, peor con el frio.",
+    "signos": "Rigidez articular, dificultad para incorporarse, crepitacion en caderas y rodillas, dolor a la movilizacion articular, sin deficit neurologico."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": null,
+  "notas_experto": "VALIDAR. Osteoartrosis degenerativa, tipica en perro grande geriatrico. Corpus sin manual clinico dedicado."
+},
+{
+  "id": "musc_04",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Cojea cambiando de pata y le duele al tocarlo.",
+    "historia": "Canino, 1 ano, raza grande en crecimiento. El tutor nota cojera que va de una pata a otra, sin trauma claro.",
+    "signos": "Cojera intermitente alternante, dolor a la palpacion de huesos largos, sin inestabilidad articular, leve fiebre, reflejos normales."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": "La cojera cambiante podria sugerir causa neurologica o poliartritis, pero el dolor a la palpacion de la diafisis de huesos largos en un perro grande joven orienta a panosteitis, un cuadro oseo-musculoesqueletico.",
+  "notas_experto": "VALIDAR. Panosteitis ('cojera errante') en perro grande joven. Origen oseo. Corpus limitado."
+},
+{
+  "id": "musc_05",
+  "especie": "canino",
+  "_nivel": "medio",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Hace tiempo que cojea de atras y movio la cadera raro.",
+    "historia": "Canino, 2 anos, raza grande. El tutor nota que corre como saltando con las dos patas juntas y le cuesta subir escaleras.",
+    "signos": "Marcha de conejo, dolor y laxitud de articulacion coxofemoral, atrofia muscular del tren posterior, reflejos conservados, sin dolor espinal."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": "La dificultad de tren posterior podria confundirse con causa neurologica medular, pero la laxitud coxofemoral con marcha de conejo y sin deficit ni dolor espinal orienta a displasia de cadera, articular.",
+  "notas_experto": "VALIDAR. Displasia de cadera. La ausencia de signos de motoneurona y de dolor espinal la separa de lo neurologico. Corpus limitado."
+},
+{
+  "id": "musc_06",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "mediana",
+  "anamnesis": {
+    "motivo_consulta": "Cojera que no mejora y ahora tiene una hinchazon dura en la pata.",
+    "historia": "Canino, 8 anos, raza gigante. El tutor reporta cojera de una pata delantera que empeoro pese a reposo, con aumento de volumen reciente.",
+    "signos": "Cojera persistente progresiva, tumefaccion firme y dolorosa sobre la metafisis de un hueso largo, dolor oseo focal intenso, sin inestabilidad articular."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": "La cojera con hinchazon podria atribuirse a esguince o infeccion de tejido blando, pero la tumefaccion firme sobre la metafisis de un hueso largo en raza gigante geriatrica obliga a descartar tumor oseo, dentro de lo musculoesqueletico.",
+  "notas_experto": "VALIDAR. Osteosarcoma probable en raza gigante. Localizacion metafisaria caracteristica. Corpus sin manual clinico, solo imagen. Ajustar con experta."
+},
+{
+  "id": "musc_07",
+  "especie": "canino",
+  "_nivel": "dificil",
+  "_cobertura_corpus": "fuera",
+  "_calidad_anamnesis": "pobre",
+  "anamnesis": {
+    "motivo_consulta": "No quiere caminar y se queja.",
+    "historia": "Canino, 6 anos. El tutor solo dice que se mueve poco y parece dolerle algo, sin precisar donde ni desde cuando.",
+    "signos": "Renuencia a moverse, postura rigida, el tutor no localiza el dolor ni precisa si hay deficit, cojera de un miembro o dolor espinal."
+  },
+  "area_confirmada": "musculoesqueletico",
+  "_trampa": "Anamnesis pobre. La renuencia a moverse con dolor difuso abre el diferencial entre musculoesqueletico, neurologico (dolor espinal) y dolor visceral; faltan datos para localizar.",
+  "notas_experto": "VALIDAR. Anamnesis pobre. Ground truth tentativo: el dolor difuso sin localizar no distingue musculoesqueletico de neurologico ni visceral. Ajustar con experta."
+}
+  ]
+}
