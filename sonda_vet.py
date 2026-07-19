@@ -25,7 +25,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-ENTRADA = "resultados.json"
+ENTRADA = "resultados_agentico.json"
 
 
 def patron(ok_rag: bool, ok_base: bool) -> str:

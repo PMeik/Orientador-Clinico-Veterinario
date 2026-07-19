@@ -32,3 +32,10 @@ Thumbs.db
 cache_corpus_emb.npy
 cache_corpus_frags.json
 cache_corpus_firma.txt
+
+# --- Base vectorial ChromaDB (generada, pesada, se reconstruye sola) ---
+chroma_db/
+
+# --- PDFs de manuales (con derechos de autor, no versionar) ---
+data/manuales/
+*.pdf

@@ -35,7 +35,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
-ENTRADA = "resultados.json"
+ENTRADA = "resultados_agentico.json"
 
 
 def _strip_accents(s: str) -> str:
